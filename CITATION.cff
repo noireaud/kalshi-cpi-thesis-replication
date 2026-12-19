@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+title: "Replication Package: Forecasting US Inflation with Prediction Markets: Evidence from Kalshi"
+message: "If you use this replication code or dataset, please cite this Master's thesis."
+type: software
+authors:
+  - family-names: Monin
+    given-names: Ian
+    affiliation: "HEC Lausanne, University of Lausanne"
+repository-code: "https://github.com/noireaud/kalshi-cpi-thesis-replication"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-19"
+keywords:
+  - prediction markets
+  - Kalshi
+  - inflation forecasting
+  - US Consumer Price Index
+  - event study
+  - forecast encompassing
+  - financial econometrics
+abstract: >-
+  Replication code and datasets for the HEC Lausanne MSc in Finance Master's
+  Thesis "Forecasting US Inflation with Prediction Markets: Evidence from Kalshi"
+  by Ian Monin (supervised by Prof. Marc-Aurèle Divernois). Reproduces all
+  empirical tables, statistical tests, and vector figures across 493 settled
+  Kalshi headline MoM CPI binary contracts (N = 461 traded contracts; N = 57
+  official BLS releases, November 2021 to August 2026).

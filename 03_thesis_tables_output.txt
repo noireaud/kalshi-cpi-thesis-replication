@@ -1,0 +1,236 @@
+============================================================================================
+ HEC LAUSANNE MScF THESIS — ECONOMETRIC & REPRODUCIBILITY OUTPUT
+============================================================================================
+Total Kalshi CPI Monthly Ladders:          N =  58 (Nov 2021 - Aug 2026)
+Valid Official BLS Releases (Main Sample): N =  57 (Excludes Cancelled Oct 2025)
+Un-delayed Standard 1-Month Schedule:      N =  55 (Appendix Check)
+Total Traded Binary Contracts (All):       N = 461 (Across 62 Event Tickers)
+Traded Contracts in 57 Official Releases:  N = 451 (Excludes 2021 Tests & Oct 25)
+
+============================================================================================
+TABLE 3.1: DESCRIPTIVE STATISTICS OF MACRO, KALSHI & ASSET VARIABLES (N = 57)
+============================================================================================
+Panel A: Main-Text Macro, Prediction Market & Multi-Asset Variables
+--------------------------------------------------------------------------------------------
+Variable                                     N      Mean       Std    Median       Min       Max
+--------------------------------------------------------------------------------------------
+Actual Headline CPI MoM (%)                 57    0.3368    0.3160    0.3000   -0.4000    1.3000
+Kalshi Expected CPI MoM (mu_Kalshi, %)      57    0.3415    0.2621    0.2960   -0.1420    1.1110
+Consensus Expected CPI MoM (%)              57    0.3281    0.2527    0.3000   -0.1000    1.2000
+Kalshi Forecast Error (K - Actual, %)       57    0.0047    0.1262    0.0000   -0.3940    0.3250
+Consensus Forecast Error (C - Actual, %)    57   -0.0088    0.1258    0.0000   -0.3000    0.3000
+Pre-Release Crowd Divergence (K - C, %)     57    0.0134    0.0644    0.0070   -0.1200    0.2440
+Kalshi Implied CPI Std Dev (sigma_K, %)     57    0.1274    0.0339    0.1214    0.0744    0.2129
+Monthly Contract Volume (Contracts)         57    399836    519882    182234     12235   2263062
+Traded Strikes in Ladder (Count)            57    7.9123    2.8926    7.0000    3.0000   15.0000
+S&P 500 (SPY) Overnight Gap Return (%)      57    0.1262    1.1096    0.2074   -2.9984    3.7206
+S&P 500 (SPY) Full-Day Return (%)           57    0.1107    1.4859    0.1166   -4.3819    5.4954
+Nasdaq 100 (QQQ) Overnight Gap Return (%)   57    0.2072    1.4177    0.2704   -2.8770    4.8192
+Nasdaq 100 (QQQ) Full-Day Return (%)        57    0.2511    1.9066    0.3809   -5.4837    7.3789
+Russell 2000 (IWM) Full-Day Return (%)      57    0.0929    1.9845   -0.0875   -4.2018    6.1559
+Real Estate (XLRE) Full-Day Return (%)      57    0.0766    1.8227   -0.0263   -4.1071    7.6667
+20+Y Treasury (TLT) Overnight Return (%)    57    0.0142    0.8792   -0.0815   -1.9831    2.5174
+20+Y Treasury (TLT) Full-Day Return (%)     57   -0.1422    1.2401   -0.2302   -2.7568    3.8474
+7-10Y Treasury (IEF) Full-Day Return (%)    57    0.0101    0.6768    0.0177   -1.3290    2.2440
+1-3Y Treasury (SHY) Full-Day Return (%)     57    0.0041    0.2086    0.0121   -0.5082    0.5444
+TIPS (TIP) Full-Day Return (%)              57   -0.0015    0.5149   -0.0089   -1.1902    1.6603
+Gold (GLD) Full-Day Return (%)              57    0.2176    1.1027    0.1047   -4.1456    3.0444
+VIX Daily Change (Volatility Points)        57   -0.3986    1.7191   -0.6000   -2.8900    7.1000
+60/40 Portfolio Overnight Gap Return (%)    57    0.0814    0.9572    0.1672   -2.3076    3.1287
+60/40 Portfolio Full-Day Return (%)         57    0.0095    1.1998    0.0795   -3.7319    4.8362
+--------------------------------------------------------------------------------------------
+Panel B: Appendix Distributional Variables
+--------------------------------------------------------------------------------------------
+Kalshi Implied Median CPI MoM (%)           57    0.2895    0.2694    0.2353   -0.2146    1.1074
+Kalshi Implied CPI IQR (%)                  57    0.1412    0.0454    0.1287    0.0794    0.2613
+Kalshi Implied Skewness                     57    0.0554    1.4169   -0.0574   -2.8280    2.9473
+Kalshi Shannon Entropy (nats)               57    1.3875    0.2479    1.3405    0.8585    2.0217
+Note: Settled-market API yes_bid/yes_ask fields are omitted because Kalshi's settled-markets endpoint does not populate bid quotes after April 2025 (available in only 41/57 releases).
+
+============================================================================================
+TABLE 4.1: CONTRACT-LEVEL PROBABILISTIC CALIBRATION (N = 461 TRADED CONTRACTS)
+============================================================================================
+Panel A: Reliability / Calibration Curve by Implied Probability Decile
+--------------------------------------------------------------------------------------------
+Prob Decile        N   Total Volume    Mean Prob   Actual Hit Rate   Diff (P - Y)  Brier Score
+--------------------------------------------------------------------------------------------
+0-10%            173      4,253,877       0.0328            0.0116        +0.0212       0.0116
+10-20%            22      2,064,485       0.1432            0.1818        -0.0386       0.1447
+20-30%            19      1,690,321       0.2426            0.1053        +0.1374       0.1173
+30-40%            16      1,257,551       0.3419            0.3750        -0.0331       0.2387
+40-50%            14      1,671,283       0.4586            0.4286        +0.0300       0.2438
+50-60%            14      1,334,804       0.5600            0.6429        -0.0829       0.2273
+60-70%            13      1,281,102       0.6562            0.6923        -0.0362       0.2097
+70-80%            25      2,215,665       0.7556            0.7200        +0.0356       0.2030
+80-90%            21      1,881,212       0.8595            0.8095        +0.0500       0.1492
+90-100%          144      5,676,752       0.9697            0.9792        -0.0095       0.0203
+--------------------------------------------------------------------------------------------
+Panel B: Global Scoring Rules & Mincer-Zarnowitz Calibration Regressions
+--------------------------------------------------------------------------------------------
+  1. All Traded Binary Contracts (Primary, N = 461)
+    Brier Score = 0.0688 | Climatology Ref = 0.2487 | Brier Skill Score = 72.36% | Log-Loss = 0.2284
+    OLS Fit (y = alpha + beta * p): alpha = -0.0222, beta = +1.0273, R² = 72.44%
+    White HC3 Robust SEs:      SE(a) = 0.0138 (p = 0.1071), SE(b) = 0.0200 (p(b=1) = 0.1710) | Joint Wald Chi2(2) = 3.026 (p = 0.2202)
+    Event-Clustered SEs:       SE(a) = 0.0174 (p = 0.2027), SE(b) = 0.0206 (p(b=1) = 0.1857) | Joint Wald Chi2(2) = 2.683 (p = 0.2614)
+
+  2. Strictly Within 57 Valid Official BLS Releases (N = 451)
+    Brier Score = 0.0677 | Climatology Ref = 0.2487 | Brier Skill Score = 72.76% | Log-Loss = 0.2256
+    OLS Fit (y = alpha + beta * p): alpha = -0.0220, beta = +1.0273, R² = 72.85%
+    White HC3 Robust SEs:      SE(a) = 0.0136 (p = 0.1042), SE(b) = 0.0201 (p(b=1) = 0.1738) | Joint Wald Chi2(2) = 3.080 (p = 0.2144)
+    Event-Clustered SEs:       SE(a) = 0.0174 (p = 0.2046), SE(b) = 0.0207 (p(b=1) = 0.1882) | Joint Wald Chi2(2) = 2.717 (p = 0.2570)
+
+============================================================================================
+TABLE 4.2: POINT-FORECAST ACCURACY COMPARISON — KALSHI VS. CONSENSUS
+============================================================================================
+Panel A: Primary Sample — All Valid Official BLS Releases (N = 57)
+--------------------------------------------------------------------------------------------
+Metric                                       Kalshi (Crowd)   Consensus (Survey) Difference
+--------------------------------------------------------------------------------------------
+Mean Error (Bias, %)                                +0.0047              -0.0088    -0.0041
+Mean Absolute Error (MAE, %)                         0.0910               0.0930    -0.0020
+Median Absolute Error (MedAE, %)                     0.0645               0.1000    -0.0355
+Root Mean Squared Error (RMSE, %)                    0.1252               0.1250    +0.0003
+Continuous Forecast W-L-T Record         24W-33L-0T (42.1%)           33W-24L-0T
+--------------------------------------------------------------------------------------------
+  Diebold-Mariano (L1 / MAE): DM = -0.274 (p = 0.7854) | (L2 / MSE): DM = +0.029 (p = 0.9771)
+  Paired t-test on |Error|:   t  = -0.276 (p = 0.7835) | Wilcoxon p = 0.8394
+
+Panel B (Appendix I): Un-delayed Normal Schedule Sample (N = 55)
+--------------------------------------------------------------------------------------------
+Metric                                       Kalshi (Crowd)   Consensus (Survey) Difference
+--------------------------------------------------------------------------------------------
+Mean Error (Bias, %)                                +0.0029              -0.0109    -0.0080
+Mean Absolute Error (MAE, %)                         0.0924               0.0945    -0.0022
+Median Absolute Error (MedAE, %)                     0.0645               0.1000    -0.0355
+Root Mean Squared Error (RMSE, %)                    0.1270               0.1265    +0.0005
+Continuous Forecast W-L-T Record         23W-32L-0T (41.8%)           32W-23L-0T
+--------------------------------------------------------------------------------------------
+  Diebold-Mariano (L1 / MAE): DM = -0.290 (p = 0.7728) | (L2 / MSE): DM = +0.059 (p = 0.9531)
+  Paired t-test on |Error|:   t  = -0.293 (p = 0.7708) | Wilcoxon p = 0.8439
+
+Panel C: Discrete 0.1% BLS Reporting Grid Alignment (round(mu_Kalshi, 0.1%) vs. Consensus)
+--------------------------------------------------------------------------------------------
+  Full Official Sample (2021-2026, N = 57)       | Rounded Kalshi MAE = 0.0860% vs. Cons 0.0930% | Record: 12W - 8L - 37T (DM p = 0.3800)
+  Post-2022 Mature Sample (2023-2026, N = 43)    | Rounded Kalshi MAE = 0.0605% vs. Cons 0.0721% | Record: 8W - 3L - 32T (DM p = 0.1378)
+
+Panel D (Appendix II): Mincer-Zarnowitz (1969) Point-Forecast Regressions (Actual_t = alpha + beta * Forecast_t)
+--------------------------------------------------------------------------------------------
+  Kalshi Forecast:    alpha = -0.0425 (0.0300), beta = 1.1108 (0.0755), R² = 0.8489, Wald Chi2(2) = 2.282 (p = 0.3195)
+  Consensus Forecast: alpha = -0.0432 (0.0324), beta = 1.1583 (0.0838), R² = 0.8577, Wald Chi2(2) = 3.918 (p = 0.1410)
+
+============================================================================================
+TABLE 4.3: STRUCTURAL MATURITY REGIMES & LIQUIDITY SCALING
+============================================================================================
+Panel A: Forecast Accuracy Across Chronological & Structural Regimes
+--------------------------------------------------------------------------------------------
+Regime / Subsample                            N    Avg Vol Strikes  Kalshi MAE  Cons MAE     Diff    DM p
+--------------------------------------------------------------------------------------------
+Full Official Sample (Nov 2021 - Aug 2026)   57    399,836     7.9      0.0910    0.0930  -0.0020  0.7854
+Regime 1: Early Retail & Surge (2021-2022)   14    229,247     8.4      0.1742    0.1571  +0.0171  0.4071
+Post-2022 Mature Sample (2023-Aug 2026)      43    455,377     7.8      0.0639    0.0721  -0.0082  0.2558
+Regime 2: Consolidation (2023 - Apr 2025)    28    106,045     7.5      0.0658    0.0750  -0.0092  0.2471
+Regime 3: Post-CFTC Growth (May 2025-2026)   15  1,107,463     8.2      0.0605    0.0667  -0.0062  0.6866
+2-Split: Early Period (2021-2023)            26    194,012     8.6      0.1125    0.1115  +0.0010  0.9397
+2-Split: Mature Period (2024-2026)           31    572,462     7.4      0.0730    0.0774  -0.0044  0.6025
+Spotlight: 2026 Subsample (Jan - Aug 2026)    8    832,518     9.8      0.0556    0.0875  -0.0319  0.1776
+--------------------------------------------------------------------------------------------
+Panel B (Table 4.3B / Appendix II): Continuous Liquidity & Strike Breadth Regressions
+  1. |Kalshi Error| on ln(Volume):                    beta = +0.0002 (p = 0.9772), R² = 0.000
+  2. |Kalshi Error| on ln(Vol) + Strikes + MacroVol:  beta_lnVol = +0.0010 (p = 0.8661), beta_MacroVol = +0.1782 (p = 0.0104)**, R² = 0.187
+  3. Relative Error (|K| - |C|) on ln(Vol) + Strikes: beta_lnVol = +0.0060 (p = 0.2347), beta_Strikes = -0.0070 (p = 0.0174)**, R² = 0.124
+
+============================================================================================
+TABLE 4.4: PRE-RELEASE CROWD DIVERGENCE & FAIR-SHILLER (1990) ENCOMPASSING
+============================================================================================
+Panel A: Multicollinearity Diagnostics Between Kalshi & Consensus Surprises
+  Correlation rho(Surprise_Kalshi, Surprise_Consensus) = 0.8693 | Variance Inflation Factor (VIF) = 4.09
+
+Panel B: Fair-Shiller (1990) Forecast Encompassing Regressions Across Regimes
+  Model: (Actual_t - Consensus_t) = alpha + gamma * (Kalshi_t - Consensus_t) + u_t   [White HC3 SEs]
+--------------------------------------------------------------------------------------------
+Sample / Maturity Regime                       N  Intercept (a)    Slope (gamma)   HC3 SE   p-value   R² (%)
+--------------------------------------------------------------------------------------------
+Full Sample (Nov 2021 - Aug 2026)             57        +0.0023       +0.4852*     0.2881    0.0922    6.18%
+Regime 1: Early Retail Launch (2021-2022)     14        +0.0810       -0.2566      0.5111    0.6156    2.04%
+Post-2022 Mature Sample (2023 - Aug 2026)     43        -0.0182       +1.1452***   0.2264    0.0000   31.33%
+Regime 2: Consolidation (2023 - Apr 2025)     28        -0.0079       +1.1783***   0.3069    0.0001   28.52%
+Regime 3: Post-CFTC Growth (May 2025 - 2026)  15        -0.0397       +1.2627**    0.5013    0.0118   41.79%
+
+Panel C (Appendix II): Standard Bivariate Joint OLS (R_t = alpha + beta_K * Surprise_K + beta_C * Surprise_C)
+--------------------------------------------------------------------------------------------
+Asset Return Window               beta_Kalshi  p(beta_K) |      beta_Cons  p(beta_C)   Joint R²
+--------------------------------------------------------------------------------------------
+SPY Overnight Gap                   -4.385**      0.0379 |      -0.745        0.7280     32.92%
+SPY Full Day                        -5.859*       0.0679 |      +1.197        0.7170     17.04%
+QQQ Overnight Gap                   -4.954*       0.0575 |      -2.359        0.3400     39.89%
+QQQ Full Day                        -6.929*       0.1000 |      +0.401        0.9235     19.01%
+TLT Overnight Gap                   -1.671        0.3456 |      -1.780        0.2743     22.86%
+TLT Full Day                        -2.929        0.3345 |      -0.328        0.9046     10.72%
+60/40 Overnight Gap                 -3.299*       0.0751 |      -1.159        0.5176     32.77%
+60/40 Full Day                      -4.687*       0.0754 |      +0.587        0.8197     19.42%
+
+============================================================================================
+TABLE 4.5: MULTI-ASSET EVENT-STUDY REGRESSIONS (OVERNIGHT GAP VS. FULL-DAY RETURNS)
+White HC3 Heteroskedasticity-Robust p-values; N = 57 Official Releases
+============================================================================================
+Panel A: Overnight Announcement Gap (Close_{t-1} -> Open_t, 9:30 AM ET)
+--------------------------------------------------------------------------------------------
+Asset Class / Ticker     Beta_Cons    p-val   R²_Cons |  Beta_Kalshi    p-val  R²_Kalshi   R² Gain
+--------------------------------------------------------------------------------------------
+S&P 500 (SPY)            -4.572***   0.0042    26.85% |    -5.030***   0.0013     32.75%    +5.90%
+Nasdaq 100 (QQQ)         -6.682***   0.0002    35.14% |    -6.997***   0.0001     38.82%    +3.68%
+Russell 2000 (IWM)       -6.857***   0.0001    32.14% |    -7.297***   0.0001     36.68%    +4.54%
+Real Estate (XLRE)       -5.869***   0.0001    32.93% |    -6.230***   0.0003     37.39%    +4.46%
+20+Y Treasury (TLT)      -3.238***   0.0035    21.45% |    -3.213***   0.0078     21.28%    -0.18%
+7-10Y Treasury (IEF)     -2.693***   0.0000    38.94% |    -2.627***   0.0001     37.35%    -1.59%
+1-3Y Treasury (SHY)      -0.958***   0.0000    44.98% |    -0.930***   0.0000     42.68%    -2.30%
+TIPS (TIP)               -1.001**    0.0206    15.69% |    -0.874*     0.0830     12.06%    -3.63%
+Gold (GLD)               -4.132***   0.0004    33.38% |    -3.202*     0.0510     20.20%   -13.18%
+60/40 Portfolio          -4.038***   0.0023    28.15% |    -4.303***   0.0014     32.21%    +4.06%
+
+Panel B: Full Announcement Day (Close_{t-1} -> Close_t, 4:00 PM ET)
+--------------------------------------------------------------------------------------------
+Asset Class / Ticker     Beta_Cons    p-val   R²_Cons |  Beta_Kalshi    p-val  R²_Kalshi   R² Gain
+--------------------------------------------------------------------------------------------
+S&P 500 (SPY)            -3.916*     0.0981    10.99% |    -4.822**    0.0335     16.79%    +5.80%
+Nasdaq 100 (QQQ)         -5.646**    0.0486    13.87% |    -6.582**    0.0177     18.99%    +5.12%
+Russell 2000 (IWM)       -7.390***   0.0042    21.93% |    -7.595***   0.0020     23.34%    +1.41%
+Real Estate (XLRE)       -6.475**    0.0105    19.96% |    -7.109**    0.0133     24.24%    +4.28%
+20+Y Treasury (TLT)      -2.884*     0.0629     8.55% |    -3.213*     0.0538     10.70%    +2.14%
+7-10Y Treasury (IEF)     -2.535***   0.0005    22.19% |    -2.631***   0.0011     24.09%    +1.90%
+1-3Y Treasury (SHY)      -0.992***   0.0000    35.77% |    -0.943***   0.0000     32.57%    -3.20%
+TIPS (TIP)               -1.073*     0.0962     6.86% |    -1.056      0.1228      6.70%    -0.17%
+Gold (GLD)               -3.472**    0.0188    15.68% |    -2.709      0.1011      9.62%    -6.05%
+60/40 Portfolio          -3.503*     0.0532    13.48% |    -4.179**    0.0186     19.33%    +5.85%
+
+============================================================================================
+TABLE 4.6: PRE-RELEASE IMPLIED CPI UNCERTAINTY (sigma_Kalshi) & VOLATILITY REACTIONS
+============================================================================================
+  1. Pre-Release sigma_Kalshi -> |Consensus Forecast Error|: beta = +0.7777 (HC3 SE = 0.2819, p = 0.0058)***, R² = 9.82%
+  2. Pre-Release sigma_Kalshi -> |Kalshi Forecast Error|:    beta = +0.6419 (HC3 SE = 0.4271, p = 0.1329), R² = 6.30%
+  3. Pre-Release sigma_Kalshi -> |SPY Full-Day Return|:      beta = +7.1271 (HC3 SE = 5.5639, p = 0.2002), R² = 4.72%
+  4. Pre-Release sigma_Kalshi -> |60/40 Full-Day Return|:    beta = -0.4793 (HC3 SE = 3.9038, p = 0.9023), R² = 0.03%
+  5. Announcement VIX Change on Kalshi Surprise:             beta = +3.1421 (p = 0.1275) | Mean VIX Change = -0.40 pts (t = -1.75, p = 0.0855)
+
+============================================================================================
+APPENDIX TABLE III.1: EXPLORATORY 60/40 PORTFOLIO OVERLAY DIAGNOSTIC (100% BENCHMARK WEIGHT)
+============================================================================================
+Portfolio Specification (N = 57 CPI Days)             CumRet%    Vol%  MinRet%   VaR95%    ES95%
+--------------------------------------------------------------------------------------------
+1. Unhedged 100% 60/40 Benchmark                       +0.14%   1.200   -3.73%   -1.77%   -2.75%
+2. True 100% 60/40 + OTM Kalshi Binary (20 bps)        -2.29%   1.181   -3.73%   -1.70%   -2.72%
+3. Reference: Static 65% 60/40 + 35% Cash (No Kalshi)   +0.18%   0.780   -2.43%   -1.15%   -1.78%
+Diagnostic Note: Evaluated on an equal 100% 60/40 core, upside CPI binary contracts buffer hot-inflation drawdowns (e.g., CPI-22MAY on Jun 10, 2022: -1.99% -> -1.58%) but provide no payoff during cool-CPI growth or tariff shocks (e.g., CPI-25MAR on Apr 10, 2025: -3.73%), leaving overall ES_95% nearly unchanged (-2.75% vs. -2.72%).
+
+============================================================================================
+REPRODUCIBILITY & SOFTWARE ENVIRONMENT METADATA (HEC GUIDELINES SECTION 5)
+============================================================================================
+  Operating System:  Windows 11
+  Python Version:    3.12.7
+  NumPy Version:     1.26.4
+  Pandas Version:    2.2.2
+  SciPy Version:     1.13.1
+  Statsmodels Ver.:  0.14.2
+============================================================================================
+All econometric tables exported successfully to: '03_thesis_tables_output.txt'
+============================================================================================
