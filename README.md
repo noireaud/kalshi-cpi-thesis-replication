@@ -1,5 +1,7 @@
 # Forecasting US Inflation with Prediction Markets: Evidence from Kalshi
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25421191.svg)](https://doi.org/10.5281/zenodo.25421191)
+
 Replication package for the MSc in Finance Master's Thesis by **Ian Monin** (HEC Lausanne, University of Lausanne), supervised by **Prof. Marc-Aurèle Divernois**.
 
 ## Overview
@@ -75,6 +77,13 @@ python 04_generate_publication_figures.py
 | Appendix I (Tables I.1–I.2) | Higher-order PMF moments & `N = 55` shutdown-schedule robustness | `03_run_econometric_and_portfolio_analysis.py` |
 | Appendix II (Tables II.1–II.3) | Monthly Mincer–Zarnowitz, continuous liquidity, and bivariate joint OLS | `03_run_econometric_and_portfolio_analysis.py` |
 | Appendix III (Tables III.1–III.2) | Exploratory `100%` `60/40` binary overlay diagnostic & environment metadata | `03_run_econometric_and_portfolio_analysis.py` |
+
+## Archival Citation
+
+The archival release (`v1.0.0`) accompanying the Master's thesis is permanently preserved on Zenodo:
+
+- **Zenodo DOI:** [10.5281/zenodo.25421191](https://doi.org/10.5281/zenodo.25421191)
+- **GitHub Repository:** https://github.com/noireaud/kalshi-cpi-thesis-replication
 
 ## License
 
